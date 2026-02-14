@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/auth/**
+
+            - id: catalog-service
+              uri: lb://CATALOG-SERVICE
+              predicates:
+                - Path=/catalog/**
+
+            - id: catalog-admin
+              uri: lb://CATALOG-SERVICE
+              predicates:
+                - Path=/admin/products/**,/admin/seed/**
+
+            - id: inventory-public
+              uri: lb://INVENTORY-SERVICE
+              predicates:
+                - Path=/inventory/**
+
+            - id: inventory-admin
+              uri: lb://INVENTORY-SERVICE
+              predicates:
+                - Path=/admin/inventory/**
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoint:
+    gateway:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

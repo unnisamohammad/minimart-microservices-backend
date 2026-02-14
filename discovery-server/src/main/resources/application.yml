@@ -1,0 +1,15 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: discovery-server
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false     # ← Don't register itself
+    fetch-registry: false           # ← It IS the registry, no need to fetch
+  server:
+    enable-self-preservation: false  # ← Disable for local dev (cleaner behavior)
